@@ -3,18 +3,7 @@ site_description: "Documentación técnica del proyecto"
 site_author: "avegap23"
 
 theme:
-  name: readthedocs
-  language: es
-  avatar: assets/imgs/logo.png
-  round_avatar: true
-  avatar_size: 8rem
-  header_layout: [avatar, title, nav, socials, tagline]
-  
-  #background_gradient_angle: 45
-  #background_gradient_colors:
-  #  - "#00000080"
-  #  - "transparent"
-  #  - "#ffffff20"
+  name: material
 
 nav:
   - Proyecto: index.md
