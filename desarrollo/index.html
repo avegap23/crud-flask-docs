@@ -1,0 +1,925 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación técnica del proyecto">
+      
+      
+        <meta name="author" content="avegap23">
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>Desarrollo APP - crud-flask</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#desarrollando-el-crud-guia-paso-a-paso" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="crud-flask" class="md-header__button md-logo" aria-label="crud-flask" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            crud-flask
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Desarrollo APP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="crud-flask" class="md-nav__button md-logo" aria-label="crud-flask" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    crud-flask
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desarrollo APP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desarrollo APP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#desarrollo-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 Desarrollo APP 💬
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💬 Desarrollo APP 💬">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resumen-del-proceso-desarrollo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Resumen del proceso desarrollo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proyecto-estructura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💼 Proyecto + estructura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-rutas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📂 Creación de rutas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autenticacion-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Autenticación &amp; permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementacion-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧮 Implementación dashboard 🧮
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arranque-y-primer-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏗️ Arranque y primer test
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏗️ Arranque y primer test">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-entorno-virtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de entorno virtual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#en-la-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En la terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-visual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado visual
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#link-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link de Interés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Link de Interés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#badges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👉 Badges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💪 MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#badges_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Badges
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#desarrollo-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 Desarrollo APP 💬
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="💬 Desarrollo APP 💬">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#resumen-del-proceso-desarrollo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 Resumen del proceso desarrollo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proyecto-estructura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💼 Proyecto + estructura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-rutas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📂 Creación de rutas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autenticacion-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 Autenticación &amp; permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementacion-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧮 Implementación dashboard 🧮
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arranque-y-primer-test" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏗️ Arranque y primer test
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏗️ Arranque y primer test">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creacion-de-entorno-virtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creación de entorno virtual
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#en-la-terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En la terminal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#resultado-visual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resultado visual
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#link-de-interes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Link de Interés
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Link de Interés">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#badges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        👉 Badges
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mkdocs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💪 MkDocs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#badges_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Badges
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="desarrollando-el-crud-guia-paso-a-paso">Desarrollando el CRUD: Guía paso a paso</h1>
+<h2 id="desarrollo-app">💬 <b>Desarrollo APP</b> 💬</h2>
+<h3 id="resumen-del-proceso-desarrollo">🏁 Resumen del proceso desarrollo</h3>
+<p><u>1.- Creación del entorno de desarrollo</u>
+- Configuración de entorno virtual.
+- Instalación de Django y dependencias iniciales.</p>
+<p><u>2.- Inicialización del proyecto</u>
+- Generación del proyecto base con <b>django-admin startproject</b>.
+- Configuración de settings.py (base de datos, apps, plantillas, estáticos, variables de entorno).</p>
+<p><u>3.- Creación de las aplicaciones</u>
+- Generación de una app con <b>python manage.py startapp</b>.
+- Registro de la app en <b>INSTALLED_APPS</b>.
+- Definición de modelos (<b>models.py</b>) y migraciones (<b>makemigrations</b> y <b>migrate</b>).</p>
+<p><u>4.- Configuración de rutas (<b>URLs</b>)</u>
+- Definición de URLs globales (<b>project/urls.py</b>).
+- Creación de urls.py dentro de cada app para modularidad.</p>
+<p><u>5.-  Desarrollo de vistas y lógica de negocio</u>
+- Implementación de <b>vistas basadas en clases (CBV)</b> o <b>funciones (FBV)</b>.
+- Gestión de datos mediante el <b>ORM</b> de Django.</p>
+<p><u>6.- Creación de plantillas (<b>templates</b>)</u>
+- Uso del sistema de plantillas Django.
+- Inclusión de HTML, Bootstrap y bloques reutilizables (<b>base.html</b>).
+- Incorporación de formularios con <b>django-crispy-forms</b>.</p>
+<p><u>7.- Gestión de archivos estáticos y medios</u>
+- Configuración de <b>STATICFILES_DIRS</b>, <b>STATIC_ROOT</b>, <b>MEDIA_URL</b> y <b>MEDIA_ROOT</b>.</p>
+<p><u>8.- Autenticación y permisos</u>
+- Implementación de login, logout y registro de usuarios.
+- Integración de django-allauth para verificación por email.
+- Restricción de acceso mediante <b>LoginRequiredMixin</b> y decoradores.</p>
+<p><u>9.- Dashboard y estadísticas (si aplica)</u></p>
+<ul>
+<li>Creación de panel de control con <b>Chart.js</b>.</li>
+<li>Implementación de <b>endpoints</b> JSON para métricas (login, tareas, sistema).</li>
+</ul>
+<p><u>10.- Mensajes y notificaciones</u>
+- Uso del sistema de mensajes de <b>Django (messages)</b>.
+- Alertas de éxito, error o advertencia en la interfaz.</p>
+<p><u>11.- Testing y verificación funcional</u>
+- Pruebas unitarias y de integración con <b>pytest</b> o <b>manage.py test</b>.</p>
+<p><u>12.- Despliegue y mantenimiento</u>
+- Configuración de entorno de producción (<b>DEBUG=False</b>).
+- Variables de entorno con <b>django-environ</b>.
+- Servidor <b>WSGI (Gunicorn)</b> o <b>ASGI (Uvicorn)</b> y base de datos en producción.</p>
+<hr />
+<h3 id="proyecto-estructura">💼 Proyecto + estructura</h3>
+<p>1.- Para la creación del proyecto, ejecutamos en la terminal: <p align="center"><code>django-admin startproject crudsite</code></p></p>
+<p>2.- Para la creación del proyecto, ejecutamos en la terminal: <p align="center"><code>python manage.py startapp tareas</code></p></p>
+<p>3.- La estructura del proyecto, se quedará tal y como hemos visto en la sección <b><a href="#-arquitectura-">arquitectura</a></b>.</p>
+<p>4.- Para la configuración, se edita el archivo crudsite/settings.py:</p>
+<ul>
+    <li>añadimos la app nuestra al path de todo el proyecto</li>
+    <li>cambiamos hora, idioma, carpeta de plantillas...</li>
+    <li><b>cambiar en producción la SECRET KEY para evitar hackeos</b></li>
+</ul>
+
+<p>5.- Se crea la carpeta <b>TEMPLATES/</b>, donde estarán contenidas tanto el archivo <b>base.html</b> (donde se renderiza todo el contenido) y el resto de los archivos visuales (en formato HTML).</p>
+<p>6.- Creamos el modelo de tarea (denominado <b>TASK</b>), con todos los <i>campos</i> que se van a utilizar en la futura vista de usuario.</p>
+<p>7.- Es el momento idóneo para crear el primer versionado, para lo cual ejecutaremos el siguiente código en terminal: <p align="center"><code>python manage.py makemigrations</code></p></p>
+<p>Este primer comando analiza tus modelos (<b>models.py</b>) y crea archivos de migración en la carpeta <b>MIGRATIONS/</b>, denominado <i>0001_initial.py</i>. </p>
+<p>Cada archivo describe qué debe cambiar en la base de datos (crear una tabla nueva, agregar un campo, eliminar o modificar un campo, cambiar relaciones, etc.), es decir, no cambia la base de datos todavía, solo crea el plan de cambios.</p>
+<p>Posteriormente, se toman las migraciones creadas con <i>makemigrations</i> y se aplican realmente en la base de datos ejecutando el comando en la terminal:<p align="center"><code>python manage.py migrate</code></p></p>
+<p>8.- Se añadirán ciertas líneas al archivo <b>tareas/admin.py</b>. Las opciones implementadas no son obligatorias, per sí muy recomendables ya que cuando creas un modelo (por ejemplo <i>Tarea en models.py</i>), Django no lo muestra automáticamente en el admin panel (<b>/admin</b>), por lo que debemos registrarlo en <b>admin.py</b>.</p>
+<p>9.- Después de implementar el código, tenemos que crear un usuario superadministrador para poder gestionar todo Django ejecutando en la terminal el comando: <p align="center"><code>python manage.py createsuperuser</code></p></p>
+<p>Para este ejemplo, los datos de acceso son: </p>
+<ul>
+<li>Usuario  ----&gt; <b>profe</b></li>
+<li>Password --&gt; <b>@Aula42025</b></li>
+</ul>
+<p>10.- Ahora es el momento de hacer la magia utilizando el siguiente comando en la terminal:<p align="center"><code>python manage.py runserver</code></p></p>
+<hr />
+<h3 id="creacion-de-rutas">📂 Creación de rutas</h3>
+<p>11.- Se deberán crear las rutas del proyecto y app en el archivo <b>crudsite/urls.py</b>, donde se implementan las urls de todas las funcionalidades y <i>partes</i> del CRUD.
+Debemos tener en cuenta:</p>
+<ul>
+<li><i>path(''...)</i> define la ruta URL determinada como una cadena vacía (<b>'  '</b>), lo que nos dice que estamos en la raíz de la app (<b>/</b>).</li>
+<li><i>views.TaskListView.as_view()</i> convierte la URL en <b>CBV (Class-Based View)</b></li>
+<li><i>as_view()</i> convierte la clase en una función para que Django la pueda manejar a la hora de trabajar con la petición HTTP</li>
+<li><i>(name='lista')</i> muestra el listado de elementos, es decir, trabaja como un alias de la ruta</li>
+<li><i>int:pk</i> es un convertidor de ruta para Django, o lo que es lo mismo, la ruta espera un número entero, el cual se pasa como argumento gracias al parámetro <b>PK (Primary Key)</b> que tendremos en nuestra vista.</li>
+</ul>
+<p>Se debe tener muy en cuenta que cada uno de los registros que estamos visualizando en la lista, se implementa en la base de datos como registro en una tabla, por lo que necesitamos la <b>PK</b> para poder trabajar de forma correcta, eficiente y sin errores.</p>
+<p>12.- Ahora, creamos un nuevo archivo <b>urls.py</b> para nuestra aplicación, el cual va a tener disponible la lista de urls que se podrán ejecutar según cada petición recibida, de modo que cada vista es manejada según la url que recibe como parámetro. En un momento dado, cada url se convierte en una clase basada en vistas, las cuales Django puede utilizar directamente.</p>
+<p>12+1.- Crearemos el archivo <b>tareas/forms.py</b>, el cual contendrá el formulario (campos) que se verá en las propias vistas de la app. Se crea a partir de una clase formulario propia de Django y (como vimos antes), aplicaremos una configuración (tipo de campo, longitud...), o lo que es lo mismo, tendremos disponible un <b>MODELO</b>.</p>
+<p>14.- Ahora implementamos las vistas, donde realmente definimos qué vista irá a qué funcionalidad (crear, listar...), es decir, trabajamos directamente con las <b>CBV</b>.</p>
+<p>15.- Momento de recodificar las <b>templates</b>, o lo que es lo mismo, crear un archivo HTML (de toda la vida) donde inyectaremos el código necesario para que se plasmen correctamente los datos. El primer archivo que tenemos que implementar es <b>templates/base.html</b>. Además, se va a utilizar <b>BootStrap vía CDN</b> para la creación rápida de estilos.</p>
+<p>16.- Se crea la carpeta <b>TAREAS/</b> dentro de <b>TEMPLATES/</b>, el cual estarán contenidas las plantillas de HTML de cada aplicación. Si tenemos 4 aplicaciones, habrá 4 carpetas diferentes, cada una de ellas con las plantillas que se necesiten para poder ver todo el contenido de la BBDD que tenemos disponible con Django.</p>
+<p>17.- Implementamos el archivo <b>task_list.html</b>, una plantilla para el listado de tareas, la cual está dentro de la carpeta <b>TAREAS/</b> de <b>TEMPLATES/</b>.</p>
+<p>18.- Después del archivo anterior, crearemos <b>task_detail.html</b>, <b>task_confirm_delete.html</b> y <b>task_form.html</b> para parametrizar lo mínimo de nuestro CRUD.</p>
+<h3 id="autenticacion-permisos">📌 Autenticación &amp; permisos</h3>
+<p>19.- En este caso, se necesita que cada usuario sólo vea y gestione sus propias tareas, por lo que se realizarán las siguientes acciones:</p>
+<ul>
+    <li>Añadir un campo owner al modelo</li>
+    <li>Obligar al usuario a iniciar sesión para acceder al CRUD</li>
+    <li>Restringir la edición y borrado de propietarios (owners en la zona de administración)</li>
+</ul>
+
+<p>20.- Creamos un modelo de propietario (el famoso <b>owner</b>) en nuestro archivo <b>tareas/models.py</b>.</p>
+<p>21.- Ahora debemos realizar la migración con <i>cuidaito</i>... Si <u><b>NO</b></u> tenemos datos, la migración se hace directamente... En caso contrario, debemos hacer una migración temporal mediante un <b>usuario administrador</b>, es decir, debemos disponer de un usuario por defecto.</p>
+<p>Al no tener datos, la migración la realizamos implementando en al terminal los comandos: <p align="center"><code>python manage.py makemigrations</code>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<code>python manage.py migrate</code></p></p>
+<p>Si se produce el error que hemos comentado, podemos añadir <b>null=True</b> en nuestro código para que momentaneamente, permitamos la creación y manejo de campos nulos en la BBDD para hacer la backup, lo que permitirá que se creen las migraciones sin tener que asignar valores a los datos ya existentes.</p>
+<p>22.- Añadiremos las urls de autenticación a Django en nuestro archivo <b>urls.py</b>.</p>
+<p>23.- Se retocan las views añadiendo:</p>
+<ul>
+    <li>Carga de bibliotecas de Django para gestión de usuarios y mensajes de error</li>
+    <li>Creación de una vista por owner</li>
+    <li>Creación de filtrado y ordenación de la lista de tareas, controlando que estén correctas y que pertenezcan al usuario que tiene abierta la sesión</li>
+    <li>Creación de una nueva paginación automática, de forma que tendremos disponible un control de errores de paginación, evitando algún que otro problema de inyección</li>
+    <li>Control de errores si asignamos el número de página directamente en la URL <i>/articulos/?page_size=33</i>, la cual no existe, devuelve 10 (por defecto, 10 elementos por página)</li>
+</ul>
+
+<p>Cada usuario tiene un información determinada, es decir, tiene una información personalizada al contexto, la cual se enviará la HTML, donde se incluye el nombre del modelo, la página actual (paginación) y los filtros o formularios que este usuario tiene disponibles. </p>
+<p>Se debe tener muy en cuenta que los <b>args</b> en Python se utiliza para una función que viene implementado por un número variable de parámetros: <p align="center"><code>def funcion(*args)</code></p></p>
+<p>En el caso de <b>kwags</b>, realmente es una convención, podemos implementar <i>**daigualqueponer</i>, lo que nos permite dar un nombre a cada argumento de entrada, pudiendo acceder a ellos dentro de la función a través de un diccionario (<b>clave</b>: <b>valor</b>): <p align="center"><code>def funcion(**kwargs)</code></p></p>
+<p>En la función que nos va a crear el contexto, tenemos <i>params = self.request.GET.copy()</i>, que realmente crea una copia de la URL <i>/articulos/?q=django&amp;page=2&amp;order=asc</i>, la cual contendra:<p align="center"><code>{'q':'django','page':2,'order':'asc'}</code></p></p>
+<p>Al resto de las clases que tenemos en <b>views.py</b>, las tenemos que añadir <b>LoginRequiredMixin</b> y <b>OwnerQuerysetMixin</b>, para hacerlas dependientes de la autenticación. </p>
+<p>En la clase <b>TaskCreateView</b>, la hacemos dependiente la creación de nuevas tareas siempre y cuando tengamos permiso para ello, es decir, que obligamos al usuario a que esté logueado y, además, que tenga privilegios para poder crear tareas. En el caso del <b>update</b> y el <b>delete</b>, tenemos que hacerlo dependiente del usuario.</p>
+<p>Creamos el <b>objeto OwnerRequiredMixin</b>, para gestionar todo lo relativo a testeo, o lo que es lo mismo, si el usurio no está logueado o lo hace de forma incorrecta, le lanzamos un error <b>403 (Forbidden)</b>.</p>
+<p>24.- Creamos un <b>login</b>, el cual deberá estar en la ruta <b>templates/registration/login.html</b>.</p>
+<p>25.- Imnplentamos el <b>logout</b>, en la misma ruta anterior</p>
+<p>26.- Insertamos el control de mensajes para que la aplicación nos pueda informar acerca de errores o cualquier información importante. Para ello, actualizamos con el código conveniente el archivo <b>templates/base.html</b>, si bien deberíamos tener en cuenta que el <b>middleware</b> está cargado ya en <b>crudsite/settings.py</b>.</p>
+<p>27.- Ahora, nos ponemos manos a la obra con los filtros, la ordenación y la paginación avanzada, para lo cual se añaden los controles en la plantilla y se mejora la paginación, programando estos controles en el archivo <b>templates/tareas/task_list.html</b>.</p>
+<p>28.- En el archivo <b>crudsite/settings.py</b>, debemos añadir las redirección tras el <b>login/logout</b> para la mejora y eficiencia de la UX.</p>
+<p align="center">⚠️<b>IMPORTANTE</b>⚠️</p>
+<p align="center"><b>SE HAN INCLUÍDO LÍNEAS PARA REGISTRO DE NUEVOS USUARIOS Y TODO LO RELATIVO A LA VISUALIZACIÓN CON EL FRAMEWORK DE CSS BOOTSTRAP</b></p>
+
+<h2 id="implementacion-dashboard">🧮 Implementación dashboard 🧮</h2>
+<p>29.- Se realiza la autenticación (login/logout) con <b>django.contrib.auth</b> para lo cual se añaden las rutas estándar de auth bajo la URL <b>/accounts/</b>, habilitando las URLs <b>/accounts/login/</b>, <b>/accounts/logout/</b>, <b>/accounts/password_change/</b> y otras.</p>
+<p>Es evidente que se tendrán que ajustar ciertos parámetros en el archivo <b>settings.py</b>:<p align="center"><code>LOGIN_URL = "/accounts/login/"</code></p>&nbsp;&nbsp;&nbsp;&nbsp;<p align="center"><code>LOGIN_REDIRECT_URL = "/"</code></p>&nbsp;&nbsp;&nbsp;&nbsp;<p align="center"><code>LOGOUT_REDIRECT_URL = "/accounts/login/"</code></p></p>
+<p>Respecto a las plantillas, se crean (o reutilizan) <b>templates/registration/login.html</b> y <b>templates/registration/logged_out.html</b>, incluyendo <b>{% csrf_token %}</b> en <b>login.html</b> para evitar ataques tipo CSRF.</p>
+<p>30.- Se reimplementa el campo <b>owner</b> en el modelo para que cada usuario vea solo sus tareas asignando de forma automática al propietario en <b>CreateView</b> y aislando consultas. En cualquier vista que liste u obtenga tareas, se filtra por <b>owner=self.request.user</b>.</p>
+<p>31.- Se procede a asignar permisos en vistas (propietario) y <b>LoginRequiredMixin</b> mediante los <b>mixins</b>  reutilizables de Django, aplicándolo a todas las vistas genéricas (<b>TaskListView</b>, <b>TaskDetailView</b>, <b>TaskCreateView</b>, <b>TaskUpdateView</b>, <b>TaskDeleteView</b>). </p>
+<p>Para <b>FBVs (function-based views)</b>, se usa el decorador <b>@login_required</b> y se filtra con <b>get_object_or_404(Task, pk=..., owner=request.user)</b> de forma más efectiva, evitando fallos y errores de carga.</p>
+<p>32.- Se activan los mensajes flash en <b>create</b>/<b>update</b>/<b>delete</b> y render en <b>base.html</b>. En este archivo <b>base.html</b> se inserta un bloque único que funcione con cualquier framework CSS (<code>class="alert alert-{{ message.tags|default:'info' }} mb-2" role="alert"</code>).</p>
+<p>Al no saber cuántos mensajes vamos a tener que mostrar, se utiliza la estructura repetitiva for con la siguiente sintaxis: <code>{% for message in messages %}</code>.</p>
+<p>33.- Se crean los filtros por estado, búsqueda y tamaño de página configurable. Además, se utiliza una <b>whitelist</b> para la ordenación segura, lo que nos ayudará a evitar ataques de <b>inyección SQL</b>:
+    <code>ALLOWED_ORDER = {"created": "created_at","-created": "-created_at","title": "title","-title": "-title","status": "status","-status": "-status",}</code> </p>
+<p>Se realiza la construcción del queryset en la lista para las búsquedas y se prepara la barra superior (nav) para insertar el desplegable con los filtros en la plantilla que estamos utilizando, para lo cual se opta por utilizar un select común donde <code>{% if request.GET.order == "created" %}selected{% endif %}</code> nos permitirá recoger la selección que reliza el usuario en el momento de seleccionar el desplegable.</p>
+<p>34.- Creamos la característica avanzada de paginación con conservación de parámetros y contador, donde acaberemos <i>mostrando X–Y de Z</i>, es decir, se utiliza un tag utilitario para preservar parámetros en enlaces de paginación similar a <code>page_obj.start_index / end_index dan el rango X–Y</code>.</p>
+<p>Se utiliza el <b>tag</b> <code>url_replace</code> conserva <b>q</b>, <b>status</b>, <b>order</b>, <b>page_size</b>, etc., al cambiar de página. Además, con <b>get_paginate_by()</b> permite un tamaño de página configurable con límites sanos.</p>
+<p>Al utilizar el código <code>{% load querystring %}</code>, muy utilizado en las plantillas para importar un módulo de etiquetas personalizadas antes de poder usarlas (teniendo en cuenta que pertenece al sistema de etiquetas y filtros personalizados de Django, llamadas <b>template tags</b>), para poder usar dentro del HTML la etiqueta personalizada <code>url_replace</code>.</p>
+<p>35.- La instrucción <code>{% load form_extras %}</code>, al igual que <code>{% load querystring %}</code>, se utiliza para importar un módulo de etiquetas y filtros personalizados dentro del sistema de plantillas de Django. </p>
+<p>En este caso, el archivo <b>form_extras.py</b> define un filtro llamado <code>add_class</code>, registrado con <code>@register.filter</code>, que permite agregar clases CSS a los campos de un formulario directamente desde la plantilla. </p>
+<p>Esta técnica ofrece una forma profesional y reutilizable de mejorar la presentación de los formularios, manteniendo la lógica de estilizado separada del código Python y promoviendo una arquitectura limpia, flexible y coherente con la estructura de trabajo de Django, orientada a la personalización del renderizado de formularios.</p>
+<h2 id="arranque-y-primer-test">🏗️ Arranque y primer test</h2>
+<h4 id="creacion-de-entorno-virtual">Creación de entorno virtual</h4>
+<ul>
+<li><b>Linux</b>: <p align="center"><code>python -m venv .venv</code></p>&nbsp;&nbsp;&nbsp;&nbsp;<p align="center"><code>source .venv/bin/activate</code></p></li>
+<li><b>Windows</b>: <p align="center"><code>.venv\Scripts\activate</code></p></li>
+</ul>
+<h4 id="en-la-terminal">En la terminal</h4>
+<ul>
+<li>Instalación de librearías requeridas: <p align="center"><code>pip install -r requirements.txt</code></p></li>
+<li>Migración: <p align="center"><code>python manage.py migrate</code></p></li>
+<li>Arranque del servidor Django: <p align="center"><code>python manage.py runserver</code></p></li>
+</ul>
+<h4 id="resultado-visual">Resultado visual</h4>
+<p>En la barra superior se tiene disponible:</p>
+<ul>
+<li>Si no hay sesión abierta, los botones <b>Entrar</b> y <b>Registrarse</b></li>
+<li>Si el usuario ya está logeado, el texto <i>Hola, <u>username</u><i> y botón <b>Salir</b></li>
+<li>Al iniciar sesión aparecerá un mensaje: <i>¡Bienvenido, admin! Has iniciado sesión correctamente.</i></li>
+<li>Al cerrar sesión, aparecerá un mensaje: <i> Has cerrado sesión. ¡Hasta pronto!</i></li>
+</ul>
+<hr />
+<h2 id="link-de-interes">Link de Interés</h2>
+<h3 id="badges">👉 <b>Badges</b></h3>
+<div style="text-align:center; margin-top:1rem;">
+    <a href="https://github.com/alexandresanlim/Badges4-README.md-Profile" target="_blank" rel="noopener noreferrer" class="btn btn-info">🔎 Generales</a>
+    <a href="https://intergrav.github.io/devins-badges-docs/badges/" target="_blank" rel="noopener noreferrer" class="btn btn-info">💡 Profesionales</a>
+    <a href="https://github.com/alexandresanlim/Badges4-README.md-Profile?tab=readme-ov-file#-dynamic" target="_blank" class="btn btn-info" rel="noopener noreferrer">🔥 Dinámicos</a>
+    <a href="https://github.com/hehuapei/visitor-badge" target="_blank" class="btn btn-info" rel="noopener noreferrer">📊 Estadísticos</a>
+    <a href="https://shields.io/badges" target="_blank" rel="noopener noreferrer" class="btn btn-info">💾 Desarrollo</a>
+    <a href="https://www.chartjs.org/docs/latest/" target="_blank" rel="noopener noreferrer" class="btn btn-info">🚀 Awesome Badges</a><br><br>
+</div>
+
+<h3 id="mkdocs">💪 <b>MkDocs</b></h3>
+<div style="text-align:center; margin-top:1rem;">
+    <a href="https://github.com/mkdocs/catalog" target="_blank" class="btn btn-info" rel="noopener noreferrer">📚 Catálogo MarkDown (themes...) </a>
+    <a href="https://github.com/mkdocs/mkdocs/wiki/MkDocs-Themes" target="_blank" class="btn btn-info" rel="noopener noreferrer">🖥️ MkDocs Third Party Themes</a><br><br>
+    <a href="https://markdown.es/" target="_blank" class="btn btn-info" rel="noopener noreferrer">  📑 Información MarkDown</a>
+    <a href="https://docs.github.com/es/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" target="_blank" class="btn btn-info" rel="noopener noreferrer">🖱️ Formato MD: toda la info (GitHub)</a>       
+</div>
+
+<hr />
+<h2 id="badges_1">✅ <b>Badges</b></h2>
+<p><img alt="Badge en Desarollo" src="https://img.shields.io/badge/STATUS-EN%20DESAROLLO-green" />
+<a href="https://hits.sh/github.com/diego-collado/Python_Projects/"><img alt="Visitas a nuestro Github" src="https://hits.sh/github.com/diego-collado/Python_Projects.svg?style=flat-square&amp;label=Visitas%20Github" /></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

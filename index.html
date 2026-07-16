@@ -1,0 +1,1060 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Documentación técnica del proyecto">
+      
+      
+        <meta name="author" content="avegap23">
+      
+      
+      
+      
+        <link rel="next" href="desarrollo/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>crud-flask</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#crud-tareas" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="crud-flask" class="md-header__button md-logo" aria-label="crud-flask" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            crud-flask
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Proyecto
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="crud-flask" class="md-nav__button md-logo" aria-label="crud-flask" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    crud-flask
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Resumen 🎯
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caracteristicas-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚙️ Características principales ⚙️
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚙️ Características principales ⚙️">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autenticacion-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔐 Autenticación &amp; permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crud-de-tareas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 CRUD de tareas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dashboard-de-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Dashboard de usuario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estadisticas-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💻 Estadísticas del sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estructura-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 Estructura técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-de-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Requisitos de sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Arquitectura 🧱
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flujo-general-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧭 Flujo general de uso 🧭
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧭 Flujo general de uso 🧭">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-acceso-y-registro-de-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 1. Acceso y registro de usuario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-inicio-de-sesion-y-autenticacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 2. Inicio de sesión y autenticación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-acceso-al-crud-de-tareas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 3. Acceso al CRUD de tareas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-interaccion-con-el-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 4. Interacción con el Dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-visualizacion-de-estadisticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 5. Visualización de estadísticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-cierre-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 6. Cierre de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-comportamiento-general-y-ux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 7. Comportamiento general y UX
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentacion-oficial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Documentación oficial 📝
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#badges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Badges
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="desarrollo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Desarrollo APP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#resumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 Resumen 🎯
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caracteristicas-principales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚙️ Características principales ⚙️
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚙️ Características principales ⚙️">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autenticacion-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔐 Autenticación &amp; permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crud-de-tareas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 CRUD de tareas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dashboard-de-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📊 Dashboard de usuario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estadisticas-del-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💻 Estadísticas del sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#estructura-tecnica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 Estructura técnica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#requisitos-de-sistema" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🛠️ Requisitos de sistema
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arquitectura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧱 Arquitectura 🧱
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flujo-general-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧭 Flujo general de uso 🧭
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🧭 Flujo general de uso 🧭">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-acceso-y-registro-de-usuario" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 1. Acceso y registro de usuario
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-inicio-de-sesion-y-autenticacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 2. Inicio de sesión y autenticación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-acceso-al-crud-de-tareas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 3. Acceso al CRUD de tareas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-interaccion-con-el-dashboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 4. Interacción con el Dashboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-visualizacion-de-estadisticas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 5. Visualización de estadísticas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-cierre-de-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 6. Cierre de sesión
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-comportamiento-general-y-ux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔹 7. Comportamiento general y UX
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentacion-oficial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 Documentación oficial 📝
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#badges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ Badges
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="crud-tareas">CRUD Tareas</h1>
+<h2 id="resumen">🎯 <b>Resumen</b> 🎯</h2>
+<p>Esta aplicación web está desarrollada con Django 5 y tiene como objetivo ofrecer una plataforma funcional, modular y extensible para la gestión de tareas (CRUD completo), con autenticación de usuarios y un panel de control (dashboard) que muestra métricas de actividad y del sistema en tiempo real.</p>
+<p>Su estructura sigue las buenas prácticas del framework, con separación clara entre modelo, vista y plantilla (MVT), uso de variables de entorno para configuración segura, y una interfaz moderna basada en Bootstrap 5 y Chart.js para la visualización de datos.</p>
+<hr />
+<h2 id="caracteristicas-principales">⚙️ Características principales ⚙️</h2>
+<h3 id="autenticacion-permisos">🔐 <b>Autenticación &amp; permisos</b></h3>
+<ul>
+<li>Registro de usuarios con validación por correo electrónico (integración con django-allauth).</li>
+<li>Inicio y cierre de sesión protegidos por token CSRF (Cross-Site Request Forgery -- Falsificación de peticiones en sitios cruzados).</li>
+<li>Gestión de acceso según el estado del usuario autenticado.</li>
+<li>Formularios adaptados con Bootstrap 5.</li>
+</ul>
+<h3 id="crud-de-tareas">📝 <b>CRUD de tareas</b></h3>
+<ul>
+<li>Operaciones completas: crear, leer, actualizar y eliminar tareas.</li>
+<li>Campos como título, descripción, estado (hecha/pendiente) y fecha de creación.</li>
+<li>Búsqueda, ordenación y paginación avanzada con django-filter.</li>
+<li>Validación de datos y retroalimentación mediante mensajes flash.</li>
+</ul>
+<h3 id="dashboard-de-usuario">📊 Dashboard de usuario</h3>
+<ul>
+<li>Gráfico de logins por día y por hora (Chart.js).</li>
+<li>Distribución de tareas completadas vs. pendientes.</li>
+<li>KPIs con totales de tareas, logins y métricas clave.</li>
+<li><strong>Actualización dinámica de los gráficos mediante AJAX/fetch, sin recargar la página</strong>.</li>
+</ul>
+<h3 id="estadisticas-del-sistema">💻 Estadísticas del sistema</h3>
+<ul>
+<li>Recolección de métricas del servidor </li>
+<li>Visualización de % de uso de CPU, memoria RAM, disco y memoria del proceso de Django (MB)</li>
+<li><strong>Actualización automática cada pocos segundos (5)</strong> para visualizar el rendimiento del servidor.</li>
+</ul>
+<h3 id="estructura-tecnica">🔧 Estructura técnica</h3>
+<ul>
+<li>Framework: <strong>Django 5</strong></li>
+<li>Frontend: <strong>HTML5 + CSS3 + Bootstrap 5 + Chart.js</strong></li>
+<li>ORM: <strong>Django ORM con soporte SQLite</strong></li>
+<li>Estilo y validación: <strong>django-crispy-forms, django-widget-tweaks</strong></li>
+<li>Filtros y paginación: <strong>django-filter</strong></li>
+<li>Métricas del sistema: <strong>psutil</strong></li>
+</ul>
+<h3 id="requisitos-de-sistema">🛠️ Requisitos de sistema</h3>
+<ul>
+<li>
+<p><b>FRONT-END</b><br>
+<img alt="JavaScript" src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&amp;logo=javascript&amp;logoColor=%23F7DF1E" />
+<img alt="Chart.js" src="https://img.shields.io/badge/chart.js-F5788D.svg?style=for-the-badge&amp;logo=chart.js&amp;logoColor=white" />
+<img alt="HTML5" src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&amp;logo=html5&amp;logoColor=white" /> <img alt="CSS3" src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&amp;logo=css3&amp;logoColor=white" /></p>
+</li>
+<li>
+<p><b>BACK-END</b><br>
+<img alt="Django" src="https://img.shields.io/badge/django-%23092E20.svg?style=for-the-badge&amp;logo=django&amp;logoColor=white" />
+<img alt="SQLite" src="https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&amp;logo=sqlite&amp;logoColor=white" /></p>
+</li>
+<li>
+<p><b>IMPLEMENTACIÓN APLICACIÓN</b><br>
+<img alt="Python" src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&amp;logo=python&amp;logoColor=ffdd54" /></p>
+</li>
+<li>
+<p><b>IDEs/VERSIONADO</b><br>
+<img alt="Visual Studio Code" src="https://img.shields.io/badge/Visual%20Studio%20Code-0078d7.svg?style=for-the-badge&amp;logo=visual-studio-code&amp;logoColor=white" />
+<img alt="PyCharm" src="https://img.shields.io/badge/PyCharm-000?logo=pycharm&amp;logoColor=fff" />
+<img alt="Sublime Text" src="https://img.shields.io/badge/Sublime%20Text-%23575757.svg?logo=sublime-text&amp;logoColor=important" />
+<img alt="github" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/available/github_vector.svg" /></p>
+</li>
+</ul>
+<hr />
+<h2 id="arquitectura">🧱 Arquitectura 🧱</h2>
+<pre><code>CRUDSITE/   # carpeta raíz (/) carpeta principal de configuración del proyecto
+
+    crudsite/   # app controladora del proyecto completo (zona de administración)
+        __init__.py  # marca la carpeta donde se encuentre como un paquete de Python
+        asgi.py      # ASGI (Asynchronous Server Gateway Interface), compatible con Websocket
+        urls.py      # define el mapa de navegación, conecta las URLs con las vistas (views)
+        wsgi.py      # configura la interfaz WSGI (Web Server Gateway Interface), ejecutando en los servidores web
+        settings.py  # contiene toda la configuración de tu proyecto Django 
+                        # =&gt; Qué apps están instaladas (INSTALLED_APPS)
+                        # =&gt; Cómo se conecta la base de datos (DATABASES)
+                        # =&gt; Dónde están las plantillas (TEMPLATES)
+                        # =&gt; Idioma, zona horaria, archivos estáticos (STATIC_URL)
+                        # =&gt; Seguridad y claves (SECRET_KEY, DEBUG, ALLOWED_HOSTS)
+
+
+    tareas/          # app: Crud de gestión de tareas
+
+        migrations/  # contiene los archivos de migraciones de BBDD, es decir, los cambios y backups de esos cambios
+            admin.py    # registra los modelos para que aparezcan en el panel de administración de Django (/admin)
+            apps.py     # contiene la configuración de la app que se está creando
+            models.py   # define las tablas de BBDD (modelos): class es 1 tabla SQL y cada atributo, 1 columna
+            tests.py    # sirve para escribir tests automáticos (pruebas)
+            urls.py     # define las rutas específicas de la app
+            views.py    # contiene las vistas, la lógica que decide qué mostrar o hacer cuando se visita una URL
+
+    templates/       # carpeta que contiene todas las plantillas HTML (renderización de páginas)
+        base.html       # plantilla principal del proyecto, que define una estructura común
+
+        tareas/      # plantillas HTML específicas del módulo de tareas (CRUD)
+            task_list.html            # muestra la lista de tareas (la vista principal)
+            task_form.html            # formulario para crear o editar tareas.
+            task_detail.html          # muestra los detalles de una tarea individual
+            task_confirm_delete.html  # página de confirmación antes de borrar una tarea
+
+        registration/                 # plantillas HTML relacionadas con la autenticación
+            login.html                # muestra el formulario de inicio de sesión
+            logged_out.html           # mostraría la pantalla de finalización (se redirecciona al login)
+            signup.html               # muestra el formulario de registro de nuevos usuarios
+            register.html             # muestra el formulario de registro de nuevos usuarios
+
+
+        manage.py   # es el control central de Django, sirve para ejecutar comandos administrativos del proyecto
+        readme.md   # archivo de documentación (en formato Markdown .md)
+        db.sqlite3  # base de datos del proyecto SQLite3
+
+    static/     # carpeta donde se guardan archivos estáticos (no cambian en el tiempo ni dependen de la BBDD)
+        img/          # carpeta donde se guardan las imágenes que se utilizarán para logotipos y otras imágenes
+            logo.png  # imagen del logo, a insertar en el HTML
+        ...     # otras carpetas utilizadas para código JavaScript, CSS y otros tipos de archivos
+</code></pre>
+<hr />
+<h2 id="flujo-general-de-uso">🧭 Flujo general de uso 🧭</h2>
+<p>La aplicación sigue un flujo sencillo pero completo, que combina el ciclo de autenticación de usuarios con la gestión de datos (CRUD de tareas) y la visualización de métricas personalizadas:</p>
+<h3 id="1-acceso-y-registro-de-usuario"><br>🔹 <u>1. Acceso y registro de usuario</u></h3>
+<p>Al acceder por primera vez a la aplicación, el usuario accede a la página de inicio o listado de tareas.
+Si no está autenticado, se le redirige automáticamente al formulario de inicio de sesión (login), desde donde se puede:</p>
+<ul>
+    <li>Iniciar sesión con un usuario ya existente</li>
+    <li>Registrarse en la aplicación mediante el formulario de registro (signup)</li>
+    <li>El registro se gestiona con <b>django-allauth</b>, que:
+        <ul>
+            <li>Crea la cuenta del nuevo usuario</li>
+            <li>Envía un correo electrónico de verificación de email (dependiendo de la configuración del entorno)</li>
+            <li>Impide el acceso completo al sistema hasta que el email haya sido validado</li>
+            <li>Una vez confirmado el correo, el usuario puede iniciar sesión y acceder a su entorno personal</li>
+        </ul>
+    </li>
+</ul>
+
+<h3 id="2-inicio-de-sesion-y-autenticacion"><br>🔹 <u>2. Inicio de sesión y autenticación</u></h3>
+<p>Cuando el usuario envía el formulario de login:</p>
+<ul>
+    <li>Django autentica las credenciales (usuario y contraseña)</li>
+    <li>Si son correctas, se crea una sesión segura en el servidor</li>
+    <li>Se genera un mensaje flash de bienvenida (ej. <i>¡Bienvenido, admin! Has iniciado sesión correctamente</i>)</li>
+</ul>
+<p>El sistema registra el evento de login en la base de datos, con información del usuario y la hora exacta de conexión, lo que podría permitir posteriormente generar estadísticas de uso en el dashboard (por día y por hora).</p>
+<h3 id="3-acceso-al-crud-de-tareas"><br>🔹 <u>3. Acceso al CRUD de tareas</u></h3>
+<p>Una vez autenticado, el usuario es redirigido a la vista principal de gestión de tareas, donde se podría:</p>
+<ul>
+    <li>Crear una nueva tarea completando un formulario con título, descripción y estado</li>
+    <li>Leer la lista de tareas existentes, filtrarlas o buscarlas por texto</li>
+    <li>Editar una tarea para actualizar su estado (hecha/pendiente) o modificar los datos</li>
+    <li>Eliminar tareas que ya no necesita</li>
+</ul>
+<p>El CRUD está construido con las vistas genéricas de Django (<i>ListView</i>, <i>CreateView</i>, <i>UpdateView</i>, <i>DeleteView</i>), lo que simplifica la lógica del backend y mantiene el código limpio y mantenible.</p>
+<p>En el caso de los formularios, se implementan con Bootstrap 5 (vía <b>django-crispy-forms</b>) para mejorar la presentación visual y asegurar coherencia en toda la interfaz.</p>
+<p>Además, el sistema dispone de las siguientes mejoras:</p>
+<ul>
+    <li>Se muestran mensajes flash (éxito o error) tras cada operación (por ejemplo: <i>Tarea creada correctamente</i> o <i>Tarea eliminada</i>)</li>
+    <li>Se incluye paginación automática para evitar sobrecargar la página si hay muchas tareas</li>
+    <li>Se aplican filtros dinámicos mediante <b>django-filter</b>, permitiendo búsquedas rápidas sin recargar toda la interfaz</li>
+</ul>
+
+<h3 id="4-interaccion-con-el-dashboard"><br>🔹 <u>4. Interacción con el Dashboard</u></h3>
+<p>En cualquier momento, el usuario puede acceder a su dashboard personal, a través del botón correspondiente en la barra de navegación, justo al lado del botón de salida. Después de la carga del dashboard, en esta vista, se muestran varios elementos de análisis y seguimiento:</p>
+<ul>
+    <li>KPIs generales (indicadores clave):
+    <ul>
+        <li>Total de tareas registradas</li>
+        <li>Número de tareas completadas</li>
+        <li>Número de tareas pendientes</li>
+        <li>Total de logins registrados en el sistema</li>
+    </ul>
+    <li>Gráficos de actividad (<b>Chart.js</b>):</i>
+    <ul>
+        <li>Logins por día: línea temporal que muestra el número de veces que el usuario se ha conectado en los últimos N días</li>
+        <li>Logins por hora: gráfico de barras que representa los accesos recientes segmentados por hora</li>
+        <li>Distribución de tareas: gráfico tipo <i>donut</i> que compara visualmente tareas completadas vs. pendientes</li>
+    </ul>
+</ul>
+<p>Estos gráficos se cargan de manera <b>asíncrona (AJAX)</b> mediante la <b>función fetch()</b> de JavaScript, que realiza llamadas a las <b>APIs REST</b> definidas en Django:</p>
+<ul>
+    <li><b>/api/metrics/logins/daily/</b></li>
+    <li><b>/api/metrics/logins/hourly/</b></li>
+    <li><b>/api/metrics/tasks/summary/</b></li>
+</ul>
+<p>Cada vez que el usuario cambia los filtros, el dashboard se actualiza sin necesidad de recargar la página, gracias al uso de JavaScript dinámico y <b>Chart.js</b>.</p>
+<h3 id="5-visualizacion-de-estadisticas"><br>🔹 <u>5. Visualización de estadísticas</u></h3>
+<p>En la parte inferior del dashboard, el sistema muestra información técnica del servidor obtenida en tiempo real gracias a la librería <b>psutil</b>.
+Estos datos incluyen:</p>
+<ul>
+    <li>Porcentaje de uso de CPU</li>
+    <li>Porcentaje de memoria RAM ocupada</li>
+    <li>Porcentaje de disco utilizado</li>
+    <li>Memoria usada por el proceso de Django (en MB)</li>
+</ul>
+<p>El sistema actualiza estas métricas automáticamente cada cada 5 segundos, haciendo peticiones AJAX al endpoint (<b>/api/metrics/system/live/</b>), lo que permite al usuario o administrador ver el rendimiento en modo LIVE del servidor, sin recargar la página.</p>
+<h3 id="6-cierre-de-sesion"><br>🔹 <u>6. Cierre de sesión</u></h3>
+<p>Cuando el usuario decide salir de la aplicación, pulsa el botón <i>Salir</i> en la barra de navegación. El el cierre de sesión se realiza mediante un <b>formulario POST</b> (protegido contra ataques de tipo <b>CSRF</b>), cumpliendo con las nuevas políticas de seguridad de Django 5 (que ya no se permite logout por método <b>GET</b>). Así, tras cerrar sesión:</p>
+<ul>
+    <li>Se destruye la sesión activa</li>
+    <li>Se muestra un mensaje flash informativo: <i>Has cerrado sesión. ¡Hasta pronto!</i></li>
+    <li>El usuario es redirigido a la página de inicio o login</li>
+</ul>
+
+<h3 id="7-comportamiento-general-y-ux"><br>🔹 <u>7. Comportamiento general y UX</u></h3>
+<p>Toda la interfaz mantiene un diseño limpio (adaptado con <b>Bootstrap 5</b>), además de incluir el sistema de mensajes disponible en Django, el cual muestra mensajes de feedback visual (alertas, badges, etc.) para informar al usuario de cada acción o problema, como en el caso de los errores de validación, los cuales se gestionan desde los formularios de Django, evitando inconsistencias o accesos indebidos por error, garantizando la seguridad de las rutas, de modo que:</p>
+<ul>
+    <li>Las vistas del CRUD y dashboard solo son accesibles a usuarios autenticados</li>
+    <li>Los endpoints API de métricas están protegidos con LoginRequiredMixin</li>
+</ul>
+
+<hr />
+<h2 id="documentacion-oficial">📝 <b>Documentación oficial</b> 📝</h2>
+<div style="text-align:center; margin-top:1rem;">
+    <a href="https://docs.djangoproject.com/es/5.2/" target="_blank" class="btn btn-info" rel="noopener noreferrer">🐍 Django 5.2</a>
+    <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/" target="_blank" class="btn btn-info" rel="noopener noreferrer">🚀 Bootstrap 5.3</a>
+    <a href="https://www.chartjs.org/docs/latest/" target="_blank" rel="noopener noreferrer" class="btn btn-info">📊 Chart.js</a>
+</div>
+
+<hr />
+<h2 id="badges">✅ <b>Badges</b></h2>
+<p><img alt="Badge en Desarollo" src="https://img.shields.io/badge/STATUS-EN%20DESAROLLO-green" />
+<a href="https://hits.sh/github.com/diego-collado/Python_Projects/"><img alt="Visitas a nuestro Github" src="https://hits.sh/github.com/diego-collado/Python_Projects.svg?style=flat-square&amp;label=Visitas%20Github" /></a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": [], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
